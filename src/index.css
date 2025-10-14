@@ -1,0 +1,273 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+/* ---------- Layout shell ---------- */
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ---------- Card primitives ---------- */
+.card {
+  background: #fff;
+  border: 1px solid #e6e6ef;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.06);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-header .title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #0f172a; /* slate-900-ish */
+}
+
+.card-body {
+  padding: 8px 14px 14px;
+  border-top: 1px solid #f0f0fa;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+/* ---------- Stacks / spacing ---------- */
+.stack > * + * { margin-top: 10px; }
+.section + .section { margin-top: 16px; }
+
+/* ---------- Item row ---------- */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #ececf4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.item-meta {
+  min-width: 0;
+  flex: 1;
+}
+.item-name {
+  font-weight: 600;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-sub {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ---------- Counter buttons ---------- */
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid #d9d9e6;
+  background: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .06s ease;
+}
+.btn-icon:active { transform: scale(0.97); }
+
+.counter-value {
+  min-width: 40px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* ---------- Sticky bar ---------- */
+.sticky {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff 40%);
+  padding: 12px 0 16px;
+  margin-top: 12px;
+}
+
+/* ---------- Utility ---------- */
+.btn {
+  border: 1px solid #d9d9e6;
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px 14px;
+}
+.btn-primary {
+  background: #111827;
+  color: #fff;
+  border-color: #111827;
+}
+/* ---------- Bamboo theme tokens ---------- */
+:root{
+  --bg: #f7f3ea;           /* warm beige page */
+  --card: #ffffff;         /* white cards on beige */
+  --ink: #1a2b1f;          /* deep green-black text */
+  --muted: #647060;        /* desaturated greenish gray */
+
+  --bamboo-600: #2d7a46;   /* primary bamboo green */
+  --bamboo-500: #3a9557;
+  --bamboo-200: #cfe6d8;   /* light tint */
+  --bamboo-50:  #eef6f0;
+
+  --beige-200: #f0e7d7;    /* soft beige border */
+  --shadow: 0 2px 10px rgba(16, 24, 40, 0.06);
+}
+
+/* page bg + text */
+body{ background: var(--bg); color: var(--ink); }
+
+/* container */
+.container { max-width: 820px; margin: 0 auto; padding: 16px; }
+
+/* cards */
+.card{
+  background: var(--card);
+  border: 1px solid var(--beige-200);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+/* card header w/ icon */
+.card-header{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px 16px; border-radius:14px; background:var(--card); cursor:pointer; user-select:none;
+}
+.card-header .title{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:16px; }
+
+/* section body */
+.card-body{ padding: 8px 14px 14px; border-top: 1px solid #f0f0fa; border-bottom-left-radius:14px; border-bottom-right-radius:14px; }
+
+/* stacks / spacing */
+.stack > * + * { margin-top: 10px; }
+.section + .section { margin-top: 16px; }
+
+/* item row */
+.item{
+  display:flex; align-items:center; gap:12px; padding:10px 12px;
+  border:1px solid #ececf4; border-radius:12px; background:#fff;
+  position: relative;
+}
+.item::before{
+  content:""; position:absolute; left:-1px; top:-1px; bottom:-1px; width:4px;
+  background: var(--bamboo-200); border-top-left-radius:12px; border-bottom-left-radius:12px;
+}
+.item-meta{ min-width:0; flex:1; }
+.item-name{ font-weight:700; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.item-sub{ font-size:12px; color:var(--muted); }
+
+/* counter */
+.counter{ display:flex; align-items:center; gap:8px; }
+.btn-icon{
+  width:44px;height:44px;border-radius:12px;border:1px solid #d9d9e6;background:#fff;
+  font-size:22px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .06s ease, background .15s ease, border-color .15s ease;
+}
+.btn-icon:active{ transform:scale(0.97); }
+.btn-icon:hover{ background: var(--bamboo-50); border-color: var(--bamboo-200); }
+.counter-value{ min-width:40px;text-align:center;font-variant-numeric:tabular-nums;font-weight:800;font-size:18px; }
+
+/* sticky footer */
+.sticky{ position:sticky; bottom:0; background:linear-gradient(180deg, rgba(247,243,234,0) 0%, var(--bg) 40%); padding:12px 0 16px; margin-top:12px; }
+
+/* buttons */
+.btn{ border:1px solid var(--beige-200); border-radius:12px; background:#fff; padding:10px 14px; }
+.btn-primary{ background: var(--bamboo-600); color:#fff; border-color: var(--bamboo-600); }
+.btn-primary:hover{ background: var(--bamboo-500); }
+
+/* subcategory chip (small label you can use if wanted) */
+.chip{
+  display:inline-block; padding:4px 8px; border-radius:999px; font-size:12px; font-weight:700;
+  background: var(--bamboo-50); color: var(--bamboo-600); border:1px solid var(--bamboo-200);
+}
